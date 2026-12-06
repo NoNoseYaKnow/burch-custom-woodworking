@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burch Woodworking | Custom Cabinetry &amp; Woodwork in Fair Grove, MO</title>
+  <meta name="description" content="Burch Woodworking builds custom cabinetry, furniture and built-ins by hand in Fair Grove, Missouri, serving Springfield and the surrounding area.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Hand-plane mark, reused below. Swap for the real logo when it arrives. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="plane" viewBox="0 0 120 48">
+      <path d="M3 46 H117 L114 37 H7 Z"/>
+      <path d="M10 37 C8 28 12 17 21 11 C25 8 31 10 29 15 C25 20 23 28 25 37 Z"/>
+      <path d="M37 37 L54 9 L61 12 L48 37 Z"/>
+      <ellipse cx="99" cy="29" rx="7" ry="8"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <a class="mini-mark" href="#top" aria-label="Burch Woodworking home">
+      <svg class="plane"><use href="#plane"/></svg>
+      <span>Burch Woodworking</span>
+    </a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#commissions">Commissions</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media ph wood-1"><span>Feature photo</span></div>
+      <div class="hero-text">
+        <div class="logo" role="img" aria-label="Burch Woodworking, Fair Grove">
+          <svg class="plane"><use href="#plane"/></svg>
+          <div class="logo-burch">BURCH</div>
+          <div class="logo-wood">WOODWORKING</div>
+          <div class="logo-place">Fair Grove</div>
+        </div>
+        <p class="tagline">Custom cabinetry and fine woodwork, built by hand in Fair Grove, Missouri.</p>
+        <div class="buttons">
+          <a class="btn" href="#work">See the work</a>
+          <a class="btn btn-ghost" href="#contact">Start a project</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <h2>The Work</h2>
+      <p class="lede">Cabinetry is the specialty, but the shop can build just about anything.</p>
+      <div class="filters" role="group" aria-label="Filter projects"></div>
+      <div class="gallery"></div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="about-media ph wood-3"><span>Photo of the shop</span></div>
+      <div class="about-text">
+        <h2>About the Shop</h2>
+        <p>Burch Woodworking is a one-man shop in Fair Grove, Missouri. What started as a lifelong love of working with wood has become a fully equipped shop and a full-time passion in retirement.</p>
+        <p>Cabinetry is the heart of the work, from kitchens and vanities to built-ins and storage, but the shop is set up to take on almost anything you can imagine in wood.</p>
+        <p>Every piece is designed with you, built by hand, and finished to last for generations.</p>
+      </div>
+    </section>
+
+    <section id="commissions" class="section">
+      <h2>How a Commission Works</h2>
+      <p class="lede">I take on a limited number of projects at a time, so each one gets the attention it deserves.</p>
+      <ol class="steps">
+        <li><h3>Reach out</h3><p>Tell me what you have in mind: the piece, the space, and roughly when you need it.</p></li>
+        <li><h3>Plan it together</h3><p>We talk through design, wood and finish, measure the space if needed, and I put together a quote.</p></li>
+        <li><h3>Built in the shop</h3><p>Your piece is built by hand in Fair Grove. I'm happy to send progress photos along the way.</p></li>
+        <li><h3>Delivery</h3><p>Pickup, delivery or installation, whatever the project calls for.</p></li>
+      </ol>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2>Start a Project</h2>
+      <p class="lede">Have something in mind? Send an email or give me a call. I'd love to hear about it.</p>
+      <div class="contact-cards">
+        <a class="card" id="email-link" href="#contact">
+          <span class="card-label">Email</span>
+          <span class="card-value" id="email-text">Email coming soon</span>
+        </a>
+        <a class="card" id="phone-link" href="#contact">
+          <span class="card-label">Call or text</span>
+          <span class="card-value" id="phone-text">Phone coming soon</span>
+        </a>
+        <div class="card">
+          <span class="card-label">Serving</span>
+          <span class="card-value">Fair Grove, Springfield &amp; the surrounding area</span>
+        </div>
+      </div>
+      <p class="hint">Helpful to include: what you'd like built, rough size, the wood you have in mind, and your timeline. Photos of the space are always welcome.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="plane"><use href="#plane"/></svg>
+    <p>Burch Woodworking · Fair Grove, Missouri</p>
+    <p class="small">© <span id="year"></span> Burch Woodworking</p>
+  </footer>
+
+  <dialog class="lightbox">
+    <button class="lightbox-close" aria-label="Close">×</button>
+    <figure><div class="lightbox-img"></div><figcaption></figcaption></figure>
+  </dialog>
+
+  <script src="gallery.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
