@@ -79,6 +79,12 @@ window.GALLERY = [
     photos: ["headboard.jpg"],
   },
   {
+    title: "Cutting boards",
+    category: "Furniture & More",
+    note: "Striped hardwood boards with juice grooves, one with a cut-out handle",
+    photos: ["cutting-board-striped.jpg", "cutting-board-handle.jpg"],
+  },
+  {
     title: "Sliding divider",
     category: "Furniture & More",
     note: "Slatted divider with a sliding section",

@@ -50,6 +50,7 @@ const lbCap = lightbox.querySelector("figcaption");
 const lbCount = lightbox.querySelector(".lightbox-count");
 const lbPrev = lightbox.querySelector(".lightbox-prev");
 const lbNext = lightbox.querySelector(".lightbox-next");
+const lbHint = lightbox.querySelector(".lightbox-hint");
 
 // Every project becomes a list of { file, label } photos
 const photosOf = (item) =>
@@ -98,6 +99,23 @@ function showPhoto(n) {
   const img = document.createElement("img");
   img.src = src(p.file);
   img.alt = p.label ? `${current.title}, ${p.label.toLowerCase()}` : current.title;
+  lbImg.classList.remove("zoomed", "can-zoom");
+  lbHint.hidden = true;
+  // A wide photo on a narrow phone shows up small, so let a tap zoom it to full height
+  img.addEventListener("load", () => {
+    const box = window.innerWidth / (window.innerHeight * 0.7);
+    if (img.naturalWidth / img.naturalHeight > box * 1.4) {
+      lbImg.classList.add("can-zoom");
+      lbHint.hidden = false;
+    }
+  });
+  img.addEventListener("click", () => {
+    if (!lbImg.classList.contains("can-zoom")) return;
+    const on = lbImg.classList.toggle("zoomed");
+    lbHint.textContent = on ? "Slide to look around. Tap again to zoom out" : "Tap the photo to zoom in";
+    if (on) lbImg.scrollLeft = (lbImg.scrollWidth - lbImg.clientWidth) / 2;
+  });
+  lbHint.textContent = "Tap the photo to zoom in";
   lbImg.append(img);
   if (p.label) lbImg.insertAdjacentHTML("beforeend", `<span class="photo-label">${p.label}</span>`);
   const many = photos.length > 1;
@@ -124,7 +142,7 @@ lightbox.addEventListener("keydown", (e) => {
 let touchX = null;
 lightbox.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
 lightbox.addEventListener("touchend", (e) => {
-  if (touchX === null || lbNext.hidden) return;
+  if (touchX === null || lbNext.hidden || lbImg.classList.contains("zoomed")) return;
   const dx = e.changedTouches[0].clientX - touchX;
   if (Math.abs(dx) > 40) showPhoto(index + (dx < 0 ? 1 : -1));
   touchX = null;
