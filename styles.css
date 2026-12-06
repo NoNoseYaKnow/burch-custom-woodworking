@@ -26,7 +26,6 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 .4rem; letter-spacing: .
 h3 { font-size: 1.35rem; margin: 0 0 .35rem; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
-.plane { fill: var(--accent); }
 
 .section { max-width: 1120px; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) 1.5rem; }
 .section > h2, .section > .lede { text-align: center; }
@@ -54,19 +53,15 @@ img { max-width: 100%; display: block; }
 }
 .mini-mark { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--brand);
   font-family: "Marcellus SC", Georgia, serif; font-size: 1.15rem; letter-spacing: .06em; }
-.mini-mark .plane { width: 42px; height: 17px; }
+.mini-mark .mark { width: 34px; height: 34px; }
 nav { display: flex; gap: clamp(.8rem, 2.5vw, 1.8rem); align-items: center; }
 nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 1.05rem; }
 nav a:hover { color: var(--brand); }
 nav .nav-cta { color: var(--brand); border: 1.5px solid var(--brand); border-radius: 2px; padding: .3rem .9rem; transition: background .15s, color .15s; }
 nav .nav-cta:hover { background: var(--brand); color: var(--on-brand); }
 
-/* ---------- Logo lockup (stand-in until the real logo file) ---------- */
-.logo { display: inline-flex; flex-direction: column; align-items: center; color: var(--brand); }
-.logo .plane { width: clamp(90px, 14vw, 130px); height: auto; aspect-ratio: 120 / 48; margin-bottom: .2rem; }
-.logo-burch { font-family: "Marcellus", Georgia, serif; font-size: clamp(3.4rem, 9vw, 5.6rem); line-height: .95; letter-spacing: .04em; }
-.logo-wood { font-family: "Marcellus", Georgia, serif; font-size: clamp(1.05rem, 2.6vw, 1.6rem); letter-spacing: .05em; margin-top: .15rem; }
-.logo-place { font-family: "Source Sans 3", sans-serif; font-style: italic; color: var(--accent-text); font-size: clamp(1.1rem, 2.2vw, 1.35rem); margin-top: .1rem; }
+/* ---------- Logo ---------- */
+.logo { width: clamp(260px, 60vw, 460px); height: auto; margin-bottom: .5rem; }
 .tagline { font-size: clamp(1.2rem, 2.4vw, 1.4rem); color: var(--muted); max-width: 32rem; }
 
 /* ---------- Hero: centered logo, wide photo banner below ---------- */
@@ -163,7 +158,7 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 
 /* ---------- Footer ---------- */
 .site-footer { text-align: center; padding: 3rem 1rem; border-top: 1px solid var(--line); color: var(--muted); }
-.site-footer .plane { width: 60px; height: 24px; }
+.site-footer .mark { width: 44px; height: 44px; margin: 0 auto .5rem; }
 .site-footer p { margin: .3rem 0; }
 .site-footer .small { font-size: .95rem; }
 

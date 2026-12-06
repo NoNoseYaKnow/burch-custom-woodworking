@@ -9,13 +9,11 @@ It's hosted on GitHub Pages straight from `main`: plain HTML, CSS and JS, with n
 - `gallery.js`: the project list. **This is where most updates happen.**
 - `site.js`: contact details (`CONTACT`), the email template, gallery and lightbox code.
 - `styles.css`: colors and layout. The colors come from the logo: cream, dark chocolate brown `#4a2a1c` and tan `#a5835a`.
-- `images/gallery/`: project photos. `images/favicon.svg` is the tab icon.
+- `images/gallery/`: project photos. `images/logo.png` is the full logo and `images/mark.png` is its round wood mark, used in the header and footer. `images/favicon.png` and `images/apple-touch-icon.png` are the tab and home-screen icons.
 
 ## Common updates
 - **Add a project:** save the photos to `images/gallery/` with short lowercase-hyphen names (`walnut-vanity-2026.jpg`). Resize them to about 1800px on the long side, keep each under about 500 KB, and strip location data. Blur anything personal, such as family photos, mail or names. Then add an entry at the top of `GALLERY` in `gallery.js`, with every photo of the project in `photos`. Categories are listed in `CATEGORIES`. The before/after above the gallery is `FEATURED`.
-- **Replace a placeholder:** fill in its `file` and remove the "Placeholder" note.
-- **Hero and About photos:** in `index.html`, replace the `.ph` placeholder div (`hero-media`, `about-media`) with an `<img>` that keeps the same class.
-- **Real logo:** it replaces the stand-in text lockup (`.logo` in the hero and `.mini-mark` in the header), which is made of text plus a hand-plane SVG `<symbol id="plane">`. An SVG or a transparent PNG is best.
+- **Hero and About photos:** change the `src` and `alt` of `img.hero-media` and `img.about-media` in `index.html`.
 
 ## Rules
 - Never publish a street address. Use the service area ("Fair Grove, Springfield & the surrounding area").
@@ -23,5 +21,5 @@ It's hosted on GitHub Pages straight from `main`: plain HTML, CSS and JS, with n
 - The repo is public, so commit nothing private.
 - When you change `styles.css`, `gallery.js` or `site.js`, raise the `?v=` number on its link in `index.html`. Otherwise phones may keep the old file for a while and the page breaks.
 - Check the page on a phone-width viewport before pushing. Most visitors will be on phones.
-- Design is the "Classic" look: cream background, centered logo lockup, wide photo banner under it.
+- Design is the "Classic" look: cream background, centered logo, wide photo banner under it.
 - Commit messages: short and plain, describing the change. No trailers or sign-off lines.
