@@ -12,7 +12,7 @@ It's hosted on GitHub Pages straight from `main`: plain HTML, CSS and JS, with n
 - `images/gallery/`: project photos. `images/logo.png` is the full logo and `images/mark.png` is its round wood mark, used in the header and footer. `images/favicon.png` and `images/apple-touch-icon.png` are the tab and home-screen icons.
 
 ## Common updates
-- **Add a project:** save the photos to `images/gallery/` with short lowercase-hyphen names (`walnut-vanity-2026.jpg`). Resize them to about 1800px on the long side, keep each under about 500 KB, and strip location data. Blur anything personal, such as family photos, mail or names. Then add an entry at the top of `GALLERY` in `gallery.js`, with every photo of the project in `photos`. Categories are listed in `CATEGORIES`. The before/after above the gallery is `FEATURED`.
+- **Add a project:** save the photos to `images/gallery/` with short lowercase-hyphen names (`walnut-vanity-2026.jpg`). Resize them to about 1800px on the long side, keep each under about 500 KB, and strip location data. Blur anything personal, such as family photos, mail or names. Then add an entry at the top of `GALLERY` in `gallery.js`, with every photo of the project in `photos`. Categories are listed in `CATEGORIES`.
 - **Hero and About photos:** change the `src` and `alt` of `img.hero-media` and `img.about-media` in `index.html`.
 
 ## Rules

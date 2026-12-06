@@ -9,7 +9,7 @@
 //   position: optional, which part of the cover photo the tile shows when it's cropped,
 //             as "left/right%" then "top/bottom%", e.g. "center bottom" or "50% 20%".
 
-window.CATEGORIES = ["Cabinetry", "Furniture", "Built-ins", "Other"];
+window.CATEGORIES = ["Cabinetry", "Built-ins", "Furniture & More"];
 
 window.GALLERY = [
   {
@@ -44,6 +44,16 @@ window.GALLERY = [
     photos: ["dovetail-drawer.jpg"],
   },
   {
+    title: "Doors to drawers",
+    category: "Cabinetry",
+    note: "Base cabinet rebuilt with deep drawers, so there's no crouching to reach the back",
+    photos: [
+      { file: "drawers-before.jpg", label: "Before" },
+      { file: "drawers-after.jpg", label: "After" },
+    ],
+    cover: 1,
+  },
+  {
     title: "Appliance garage",
     category: "Cabinetry",
     note: "A roll-up door to tuck the countertop appliances away, for a client in Nixa",
@@ -64,29 +74,21 @@ window.GALLERY = [
   },
   {
     title: "Headboard",
-    category: "Furniture",
+    category: "Furniture & More",
     note: "Pine headboard with a framed panel",
     photos: ["headboard.jpg"],
   },
   {
     title: "Sliding divider",
-    category: "Other",
+    category: "Furniture & More",
     note: "Slatted divider with a sliding section",
     photos: ["sliding-divider.jpg"],
   },
   {
     title: "Walnut picture frame",
-    category: "Other",
+    category: "Furniture & More",
     note: "Solid walnut frame for an art print",
     photos: ["walnut-frame.jpg"],
     position: "center 8%",
   },
 ];
-
-// The before/after shown above the gallery. Set window.FEATURED = null; to hide it.
-window.FEATURED = {
-  title: "Doors to drawers",
-  note: "Cabinet doors meant crouching and reaching into the back. Deep drawers bring everything out to you.",
-  before: "drawers-before.jpg",
-  after: "drawers-after.jpg",
-};

@@ -134,22 +134,6 @@ lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.
 
 GALLERY.forEach((item, i) => gallery.append(tile(item, i)));
 
-// Featured before/after
-const featured = document.querySelector(".featured");
-if (window.FEATURED && featured) {
-  const f = window.FEATURED;
-  featured.querySelector(".featured-title").textContent = f.title;
-  featured.querySelector(".featured-note").textContent = f.note || "";
-  [["before", "Before"], ["after", "After"]].forEach(([key, label]) => {
-    const btn = featured.querySelector(`.featured-${key}`);
-    btn.innerHTML = `<img src="${src(f[key])}" alt="${f.title}, ${key}" loading="lazy"><span class="photo-label">${label}</span>`;
-    btn.addEventListener("click", () =>
-      openLightbox({ title: f.title, note: f.note, photos: [{ file: f.before, label: "Before" }, { file: f.after, label: "After" }] },
-        key === "after" ? 1 : 0));
-  });
-  featured.hidden = false;
-}
-
 const used = CATEGORIES.filter((c) => GALLERY.some((g) => g.category === c));
 ["All", ...used].forEach((name, i) => {
   const b = document.createElement("button");
