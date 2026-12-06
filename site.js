@@ -5,7 +5,7 @@ const CONTACT = {
 };
 const read = (v) => (v ? atob(v).split("").reverse().join("") : "");
 
-const EMAIL_SUBJECT = "Project inquiry from the Burch Woodworking website";
+const EMAIL_SUBJECT = "Project inquiry from the Burch Custom Woodworking website";
 const EMAIL_BODY = [
   "Hi,",
   "",
