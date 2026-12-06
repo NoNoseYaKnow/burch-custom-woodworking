@@ -69,7 +69,7 @@ nav .nav-cta:hover { background: var(--brand); color: var(--on-brand); }
 .hero-text { order: -1; text-align: center; padding: clamp(3rem, 8vw, 5rem) 1.5rem 3rem;
   display: flex; flex-direction: column; align-items: center; }
 .hero-media { margin: 0 clamp(1rem, 4vw, 2.5rem); height: clamp(280px, 45vw, 520px); border-radius: 3px; }
-img.hero-media { width: calc(100% - 2 * clamp(1rem, 4vw, 2.5rem)); object-fit: cover; object-position: center 60%; }
+img.hero-media { width: calc(100% - 2 * clamp(1rem, 4vw, 2.5rem)); object-fit: cover; object-position: center 68%; }
 .buttons { justify-content: center; }
 
 /* ---------- Wood-grain placeholders (until real photos) ---------- */

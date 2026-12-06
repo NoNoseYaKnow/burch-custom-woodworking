@@ -6,6 +6,8 @@
 //   photos:   one or more filenames in images/gallery/. For a before/after, write
 //             { file: "x.jpg", label: "Before" }. The first photo is the cover
 //             unless you set cover: (0 is the first photo, 1 the second, and so on).
+//   position: optional, which part of the cover photo the tile shows when it's cropped,
+//             as "left/right%" then "top/bottom%", e.g. "center bottom" or "50% 20%".
 
 window.CATEGORIES = ["Cabinetry", "Furniture", "Built-ins", "Other"];
 
@@ -58,6 +60,7 @@ window.GALLERY = [
     category: "Cabinetry",
     note: "Repairs and refinishing to get a home ready to sell",
     photos: ["basement-cabinets.jpg"],
+    position: "center bottom",
   },
   {
     title: "Headboard",
@@ -76,6 +79,7 @@ window.GALLERY = [
     category: "Other",
     note: "Solid walnut frame for an art print",
     photos: ["walnut-frame.jpg"],
+    position: "center 8%",
   },
 ];
 

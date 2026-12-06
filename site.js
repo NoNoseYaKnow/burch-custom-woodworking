@@ -70,6 +70,7 @@ function tile(item, i) {
     img.src = src(photos[start].file);
     img.alt = item.title;
     img.loading = "lazy";
+    if (item.position) img.style.objectPosition = item.position;
     media.append(img);
     const tags = photos.some((p) => p.label) ? "Before & after" : photos.length > 1 ? `${photos.length} photos` : "";
     if (tags) media.insertAdjacentHTML("beforeend", `<span class="tile-badge">${tags}</span>`);
