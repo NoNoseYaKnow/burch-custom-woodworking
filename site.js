@@ -1,6 +1,6 @@
 // Contact details
 const CONTACT = {
-  e: "bW9jLmduaWtyb3dkb293cmVkbG9oZWNhbHBAcmVkbG9oZWNhbHA=",
+  e: "bW9jLmxpYW1nQGduaWtyb3dkb293bW90c3VjaGNydWI=",
   p: "MjgwMTA4MzcxNA==",
 };
 const read = (v) => (v ? atob(v).split("").reverse().join("") : "");
