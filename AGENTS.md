@@ -9,7 +9,7 @@ It's hosted on GitHub Pages straight from `main`: plain HTML, CSS and JS, with n
 - `gallery.js`: the project list. **This is where most updates happen.**
 - `site.js`: contact details (`CONTACT`), the email template, gallery and lightbox code.
 - `styles.css`: colors and layout. The colors come from the logo: cream, dark chocolate brown `#4a2a1c` and tan `#a5835a`.
-- `images/gallery/`: project photos. `images/logo.png` is the full logo and `images/mark.png` is its round wood mark, used in the header and footer. `images/favicon.png` and `images/apple-touch-icon.png` are the tab and home-screen icons.
+- `images/gallery/`: project photos. `images/logo.png` is the full logo and `images/mark.png` is its round wood mark, used in the header and footer. `images/favicon.png` and `images/apple-touch-icon.png` are the tab and home-screen icons. `images/share.jpg` is the picture shown when the link is shared.
 
 ## Common updates
 - **Add a project:** save the photos to `images/gallery/` with short lowercase-hyphen names (`walnut-vanity-2026.jpg`). Resize them to about 1800px on the long side, keep each under about 500 KB, and strip location data. Blur anything personal, such as family photos, mail or names. Then add an entry at the top of `GALLERY` in `gallery.js`, with every photo of the project in `photos`. Categories are listed in `CATEGORIES`.
