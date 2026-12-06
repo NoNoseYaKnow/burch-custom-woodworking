@@ -16,6 +16,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font: 400 1.2rem/1.65 "Source Sans 3", system-ui, sans-serif;
@@ -94,7 +95,7 @@ nav .nav-cta:hover { background: var(--brand); color: var(--on-brand); }
 .filters button { font: 600 1.05rem "Source Sans 3", sans-serif; padding: .45rem 1.1rem; border-radius: 99px; cursor: pointer;
   background: transparent; color: var(--muted); border: 1.5px solid var(--line); }
 .filters button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 1.5rem; }
 .tile { margin: 0; }
 .tile[hidden] { display: none; }
 .tile-media { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; border-radius: 3px; }
@@ -149,6 +150,9 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
   nav a { font-size: 1rem; }
   body { padding-bottom: 4.75rem; }
   .call-bar:not([hidden]) { display: flex; }
+}
+@media (max-width: 420px) {
+  .nav-extra { display: none; }
 }
 
 /* ---------- Call button pinned to the bottom on phones ---------- */
