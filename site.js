@@ -45,25 +45,39 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const gallery = document.querySelector(".gallery");
 const filters = document.querySelector(".filters");
 const lightbox = document.querySelector(".lightbox");
+const lbImg = lightbox.querySelector(".lightbox-img");
+const lbCap = lightbox.querySelector("figcaption");
+const lbCount = lightbox.querySelector(".lightbox-count");
+const lbPrev = lightbox.querySelector(".lightbox-prev");
+const lbNext = lightbox.querySelector(".lightbox-next");
+
+// Every project becomes a list of { file, label } photos
+const photosOf = (item) =>
+  (item.photos || (item.file ? [item.file] : [])).map((p) => (typeof p === "string" ? { file: p } : p));
+const src = (file) => `images/gallery/${file}`;
 
 function tile(item, i) {
+  const photos = photosOf(item);
   const fig = document.createElement("figure");
   fig.className = "tile";
   fig.dataset.category = item.category;
   const media = document.createElement("button");
   media.className = "tile-media";
   media.setAttribute("aria-label", `View ${item.title}`);
-  if (item.file) {
+  if (photos.length) {
+    const start = Math.min(item.cover || 0, photos.length - 1);
     const img = document.createElement("img");
-    img.src = `images/gallery/${item.file}`;
+    img.src = src(photos[start].file);
     img.alt = item.title;
     img.loading = "lazy";
     media.append(img);
+    const tags = photos.some((p) => p.label) ? "Before & after" : photos.length > 1 ? `${photos.length} photos` : "";
+    if (tags) media.insertAdjacentHTML("beforeend", `<span class="tile-badge">${tags}</span>`);
+    media.addEventListener("click", () => openLightbox(item, start));
   } else {
     media.classList.add("ph", `wood-${(i % 4) + 1}`);
     media.innerHTML = `<span>${item.title}</span>`;
   }
-  media.addEventListener("click", () => openLightbox(item, i));
   const cap = document.createElement("figcaption");
   cap.innerHTML = `<strong></strong><small></small>`;
   cap.querySelector("strong").textContent = item.title;
@@ -72,26 +86,68 @@ function tile(item, i) {
   return fig;
 }
 
-function openLightbox(item, i) {
-  const box = lightbox.querySelector(".lightbox-img");
-  box.className = "lightbox-img";
-  box.innerHTML = "";
-  if (item.file) {
-    const img = document.createElement("img");
-    img.src = `images/gallery/${item.file}`;
-    img.alt = item.title;
-    box.append(img);
-  } else {
-    box.classList.add("ph", `wood-${(i % 4) + 1}`);
-    box.innerHTML = `<span>${item.title}</span>`;
-  }
-  lightbox.querySelector("figcaption").textContent = item.note ? `${item.title}: ${item.note}` : item.title;
+let current = null;
+let index = 0;
+
+function showPhoto(n) {
+  const photos = photosOf(current);
+  index = (n + photos.length) % photos.length;
+  const p = photos[index];
+  lbImg.innerHTML = "";
+  const img = document.createElement("img");
+  img.src = src(p.file);
+  img.alt = p.label ? `${current.title}, ${p.label.toLowerCase()}` : current.title;
+  lbImg.append(img);
+  if (p.label) lbImg.insertAdjacentHTML("beforeend", `<span class="photo-label">${p.label}</span>`);
+  const many = photos.length > 1;
+  lbPrev.hidden = lbNext.hidden = lbCount.hidden = !many;
+  lbCount.textContent = `Photo ${index + 1} of ${photos.length}`;
+  lbCap.textContent = current.note ? `${current.title}: ${current.note}` : current.title;
+  // Load the next photo early so the arrows feel instant
+  if (many) new Image().src = src(photos[(index + 1) % photos.length].file);
+}
+
+function openLightbox(item, start = 0) {
+  current = item;
+  showPhoto(start);
   lightbox.showModal();
 }
+
+lbPrev.addEventListener("click", () => showPhoto(index - 1));
+lbNext.addEventListener("click", () => showPhoto(index + 1));
+lightbox.addEventListener("keydown", (e) => {
+  if (lbNext.hidden) return;
+  if (e.key === "ArrowRight") showPhoto(index + 1);
+  if (e.key === "ArrowLeft") showPhoto(index - 1);
+});
+let touchX = null;
+lightbox.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+lightbox.addEventListener("touchend", (e) => {
+  if (touchX === null || lbNext.hidden) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) showPhoto(index + (dx < 0 ? 1 : -1));
+  touchX = null;
+});
 lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
 lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
 
 GALLERY.forEach((item, i) => gallery.append(tile(item, i)));
+
+// Featured before/after
+const featured = document.querySelector(".featured");
+if (window.FEATURED && featured) {
+  const f = window.FEATURED;
+  featured.querySelector(".featured-title").textContent = f.title;
+  featured.querySelector(".featured-note").textContent = f.note || "";
+  [["before", "Before"], ["after", "After"]].forEach(([key, label]) => {
+    const btn = featured.querySelector(`.featured-${key}`);
+    btn.innerHTML = `<img src="${src(f[key])}" alt="${f.title}, ${key}" loading="lazy"><span class="photo-label">${label}</span>`;
+    btn.addEventListener("click", () =>
+      openLightbox({ title: f.title, note: f.note, photos: [{ file: f.before, label: "Before" }, { file: f.after, label: "After" }] },
+        key === "after" ? 1 : 0));
+  });
+  featured.hidden = false;
+}
 
 const used = CATEGORIES.filter((c) => GALLERY.some((g) => g.category === c));
 ["All", ...used].forEach((name, i) => {

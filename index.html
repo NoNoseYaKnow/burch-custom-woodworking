@@ -38,7 +38,7 @@
 
   <main id="top">
     <section class="hero">
-      <div class="hero-media ph wood-1"><span>Feature photo</span></div>
+      <img class="hero-media" src="images/gallery/island-shop.jpg" alt="A painted kitchen island with a butcher-block top in the shop">
       <div class="hero-text">
         <div class="logo" role="img" aria-label="Burch Custom Woodworking, Fair Grove">
           <svg class="plane"><use href="#plane"/></svg>
@@ -57,12 +57,19 @@
     <section id="work" class="section">
       <h2>The Work</h2>
       <p class="lede">Cabinetry is the specialty, but the shop can build just about anything.</p>
+      <div class="featured" hidden>
+        <div class="featured-pair">
+          <button class="featured-before" aria-label="View the before photo"></button>
+          <button class="featured-after" aria-label="View the after photo"></button>
+        </div>
+        <p class="featured-text"><strong class="featured-title"></strong> <span class="featured-note"></span></p>
+      </div>
       <div class="filters" role="group" aria-label="Filter projects"></div>
       <div class="gallery"></div>
     </section>
 
     <section id="about" class="section about">
-      <div class="about-media ph wood-3"><span>Photo of the shop</span></div>
+      <img class="about-media" src="images/gallery/shaker-doors.jpg" alt="Painted shaker cabinet doors stacked in the shop" loading="lazy">
       <div class="about-text">
         <h2>About the Shop</h2>
         <p>Burch Custom Woodworking is a one-man shop in Fair Grove, Missouri. What started as a lifelong love of working with wood has become a fully equipped shop and a full-time passion in retirement.</p>
@@ -116,7 +123,9 @@
 
   <dialog class="lightbox">
     <button class="lightbox-close" aria-label="Close">×</button>
-    <figure><div class="lightbox-img"></div><figcaption></figcaption></figure>
+    <button class="lightbox-prev" aria-label="Previous photo" hidden>‹</button>
+    <button class="lightbox-next" aria-label="Next photo" hidden>›</button>
+    <figure><div class="lightbox-img"></div><p class="lightbox-count" hidden></p><figcaption></figcaption></figure>
   </dialog>
 
   <script src="gallery.js"></script>

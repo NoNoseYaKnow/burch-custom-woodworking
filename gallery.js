@@ -1,20 +1,88 @@
-// The gallery. To add a project: put the photo in images/gallery/ and add a line below.
+// The gallery. To add a project: put the photos in images/gallery/ and add an entry below.
 // Projects show in the order listed, so put the newest or best first.
-//   file:     photo filename in images/gallery/ (leave "" to show a placeholder)
 //   title:    short name shown under the photo
 //   category: one of the CATEGORIES below
 //   note:     optional one-line detail (wood, finish, where it went)
+//   photos:   one or more filenames in images/gallery/. For a before/after, write
+//             { file: "x.jpg", label: "Before" }. The first photo is the cover
+//             unless you set cover: (0 is the first photo, 1 the second, and so on).
 
 window.CATEGORIES = ["Cabinetry", "Furniture", "Built-ins", "Other"];
 
 window.GALLERY = [
-  { file: "", title: "Kitchen cabinets", category: "Cabinetry", note: "Placeholder: real photo coming" },
-  { file: "", title: "Bathroom vanity", category: "Cabinetry", note: "Placeholder: real photo coming" },
-  { file: "", title: "Dining table", category: "Furniture", note: "Placeholder: real photo coming" },
-  { file: "", title: "Built-in bookshelves", category: "Built-ins", note: "Placeholder: real photo coming" },
-  { file: "", title: "Pantry cabinets", category: "Cabinetry", note: "Placeholder: real photo coming" },
-  { file: "", title: "End-grain cutting board", category: "Other", note: "Placeholder: real photo coming" },
-  { file: "", title: "Entertainment center", category: "Built-ins", note: "Placeholder: real photo coming" },
-  { file: "", title: "Hope chest", category: "Furniture", note: "Placeholder: real photo coming" },
-  { file: "", title: "Laundry room cabinets", category: "Cabinetry", note: "Placeholder: real photo coming" },
+  {
+    title: "Kitchen island",
+    category: "Cabinetry",
+    note: "Painted island with a butcher-block top, shown in the shop and in its new kitchen",
+    photos: ["island-shop.jpg", "island-kitchen.jpg"],
+  },
+  {
+    title: "Closets and window seat",
+    category: "Built-ins",
+    note: "A full bedroom wall: two closets with a drawered window seat between them",
+    photos: ["bedroom-wall.jpg"],
+  },
+  {
+    title: "Pantry cabinet",
+    category: "Cabinetry",
+    note: "Shelves in the doors and a pull-out drawer below",
+    photos: ["pantry-closed.jpg", "pantry-open.jpg"],
+    cover: 1,
+  },
+  {
+    title: "Shaker cabinet doors",
+    category: "Cabinetry",
+    note: "A run of painted doors ready to hang",
+    photos: ["shaker-doors.jpg"],
+  },
+  {
+    title: "Dovetailed pull-out",
+    category: "Cabinetry",
+    note: "Dovetail joints on a roll-out shelf",
+    photos: ["dovetail-drawer.jpg"],
+  },
+  {
+    title: "Appliance garage",
+    category: "Cabinetry",
+    note: "A roll-up door to tuck the countertop appliances away, for a client in Nixa",
+    photos: ["appliance-garage.jpg"],
+  },
+  {
+    title: "Recessed bathroom shelves",
+    category: "Built-ins",
+    note: "Set into the wall to save space",
+    photos: ["bathroom-shelves.jpg"],
+  },
+  {
+    title: "Basement cabinet repairs",
+    category: "Cabinetry",
+    note: "Repairs and refinishing to get a home ready to sell",
+    photos: ["basement-cabinets.jpg"],
+  },
+  {
+    title: "Headboard",
+    category: "Furniture",
+    note: "Pine headboard with a framed panel",
+    photos: ["headboard.jpg"],
+  },
+  {
+    title: "Sliding divider",
+    category: "Other",
+    note: "Slatted divider with a sliding section",
+    photos: ["sliding-divider.jpg"],
+  },
+  {
+    title: "Walnut picture frame",
+    category: "Other",
+    note: "Solid walnut frame for an art print",
+    photos: ["walnut-frame.jpg"],
+  },
 ];
+
+// The before/after shown above the gallery. Set window.FEATURED = null; to hide it.
+window.FEATURED = {
+  title: "Doors to drawers",
+  note: "Cabinet doors meant crouching and reaching into the back. Deep drawers bring everything out to you.",
+  before: "drawers-before.jpg",
+  after: "drawers-after.jpg",
+};
