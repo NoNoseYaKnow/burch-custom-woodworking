@@ -31,7 +31,12 @@ if (address) {
 const digits = read(CONTACT.p);
 if (digits) {
   document.getElementById("phone-link").href = `tel:+1${digits}`;
-  document.getElementById("phone-text").textContent = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  const pretty = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+  document.getElementById("phone-text").textContent = pretty;
+  const bar = document.getElementById("call-bar");
+  bar.href = `tel:+1${digits}`;
+  document.getElementById("call-text").textContent = `Call ${pretty}`;
+  bar.hidden = false;
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();

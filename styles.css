@@ -3,9 +3,10 @@
   --bg: #f4efe4;          /* cream */
   --surface: #fbf8f1;
   --text: #3a2619;
-  --muted: #6e5a4a;
+  --muted: #5a4636;
   --brand: #4a2a1c;       /* dark chocolate brown */
-  --accent: #a5835a;      /* tan */
+  --accent: #a5835a;      /* tan, for marks and borders */
+  --accent-text: #7a5a34; /* darker tan, readable as text */
   --line: #ddd2bf;
   --on-brand: #f4efe4;
 }
@@ -17,18 +18,18 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1.075rem/1.65 "Source Sans 3", system-ui, sans-serif;
+  font: 400 1.2rem/1.65 "Source Sans 3", system-ui, sans-serif;
 }
 h1, h2, h3 { font-family: "Marcellus", Georgia, serif; font-weight: 400; color: var(--brand); line-height: 1.2; }
 h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 .4rem; letter-spacing: .02em; }
-h3 { font-size: 1.25rem; margin: 0 0 .35rem; }
+h3 { font-size: 1.35rem; margin: 0 0 .35rem; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
 .plane { fill: var(--accent); }
 
 .section { max-width: 1120px; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) 1.5rem; }
 .section > h2, .section > .lede { text-align: center; }
-.lede { color: var(--muted); font-size: 1.15rem; max-width: 42rem; margin: 0 auto 2.5rem; }
+.lede { color: var(--muted); font-size: 1.25rem; max-width: 42rem; margin: 0 auto 2.5rem; }
 
 .btn {
   display: inline-block; padding: .8rem 1.6rem; border-radius: 2px;
@@ -54,7 +55,7 @@ img { max-width: 100%; display: block; }
   font-family: "Marcellus SC", Georgia, serif; font-size: 1.15rem; letter-spacing: .06em; }
 .mini-mark .plane { width: 42px; height: 17px; }
 nav { display: flex; gap: clamp(.8rem, 2.5vw, 1.8rem); align-items: center; }
-nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 1.05rem; }
 nav a:hover { color: var(--brand); }
 nav .nav-cta { color: var(--brand); border: 1.5px solid var(--brand); border-radius: 2px; padding: .3rem .9rem; transition: background .15s, color .15s; }
 nav .nav-cta:hover { background: var(--brand); color: var(--on-brand); }
@@ -64,8 +65,8 @@ nav .nav-cta:hover { background: var(--brand); color: var(--on-brand); }
 .logo .plane { width: clamp(90px, 14vw, 130px); height: auto; aspect-ratio: 120 / 48; margin-bottom: .2rem; }
 .logo-burch { font-family: "Marcellus", Georgia, serif; font-size: clamp(3.4rem, 9vw, 5.6rem); line-height: .95; letter-spacing: .04em; }
 .logo-wood { font-family: "Marcellus", Georgia, serif; font-size: clamp(1.35rem, 3.6vw, 2.2rem); letter-spacing: .05em; }
-.logo-place { font-family: "Source Sans 3", sans-serif; font-style: italic; color: var(--accent); font-size: clamp(1rem, 2.2vw, 1.3rem); margin-top: .1rem; }
-.tagline { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--muted); max-width: 32rem; }
+.logo-place { font-family: "Source Sans 3", sans-serif; font-style: italic; color: var(--accent-text); font-size: clamp(1.1rem, 2.2vw, 1.35rem); margin-top: .1rem; }
+.tagline { font-size: clamp(1.2rem, 2.4vw, 1.4rem); color: var(--muted); max-width: 32rem; }
 
 /* ---------- Hero: centered logo, wide photo banner below ---------- */
 .hero { display: flex; flex-direction: column; }
@@ -82,7 +83,7 @@ nav .nav-cta:hover { background: var(--brand); color: var(--on-brand); }
     linear-gradient(100deg, color-mix(in srgb, var(--wood) 85%, black), var(--wood) 45%, color-mix(in srgb, var(--wood) 80%, white));
 }
 .ph span { position: absolute; left: 1rem; bottom: 1rem; padding: .3rem .7rem; border-radius: 2px;
-  background: rgba(255,255,255,.82); color: #3a2619; font-size: .85rem; font-weight: 600; }
+  background: rgba(255,255,255,.82); color: #3a2619; font-size: .95rem; font-weight: 600; }
 .wood-1 { --wood: #9c6b43; }   /* cherry */
 .wood-2 { --wood: #d1a673; }   /* maple / oak */
 .wood-3 { --wood: #5e3d27; }   /* walnut */
@@ -90,7 +91,7 @@ nav .nav-cta:hover { background: var(--brand); color: var(--on-brand); }
 
 /* ---------- Gallery ---------- */
 .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2rem; }
-.filters button { font: 600 .95rem "Source Sans 3", sans-serif; padding: .45rem 1.1rem; border-radius: 99px; cursor: pointer;
+.filters button { font: 600 1.05rem "Source Sans 3", sans-serif; padding: .45rem 1.1rem; border-radius: 99px; cursor: pointer;
   background: transparent; color: var(--muted); border: 1.5px solid var(--line); }
 .filters button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
@@ -100,8 +101,8 @@ nav .nav-cta:hover { background: var(--brand); color: var(--on-brand); }
 .tile-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .tile-media:hover img { transform: scale(1.03); }
 .tile figcaption { padding: .6rem .1rem 0; display: flex; flex-direction: column; }
-.tile figcaption strong { font-family: "Marcellus", Georgia, serif; font-weight: 400; color: var(--brand); font-size: 1.1rem; }
-.tile figcaption small { color: var(--muted); font-size: .9rem; }
+.tile figcaption strong { font-family: "Marcellus", Georgia, serif; font-weight: 400; color: var(--brand); font-size: 1.25rem; }
+.tile figcaption small { color: var(--muted); font-size: 1rem; }
 
 .lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1200px); }
 .lightbox::backdrop { background: rgba(15,9,5,.88); }
@@ -123,7 +124,7 @@ nav .nav-cta:hover { background: var(--brand); color: var(--on-brand); }
 /* ---------- Commission steps ---------- */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; counter-reset: step; }
 .steps li { counter-increment: step; padding: 1.6rem 1.4rem; background: var(--surface); border-top: 3px solid var(--accent); border-radius: 2px; }
-.steps li::before { content: counter(step); display: block; font-family: "Marcellus", Georgia, serif; font-size: 2.2rem; color: var(--accent); line-height: 1; margin-bottom: .6rem; }
+.steps li::before { content: counter(step); display: block; font-family: "Marcellus", Georgia, serif; font-size: 2.2rem; color: var(--accent-text); line-height: 1; margin-bottom: .6rem; }
 .steps p { color: var(--muted); margin: 0; }
 
 /* ---------- Contact ---------- */
@@ -131,19 +132,30 @@ nav .nav-cta:hover { background: var(--brand); color: var(--on-brand); }
 .card { display: flex; flex-direction: column; gap: .3rem; padding: 1.6rem; text-decoration: none; text-align: center;
   background: var(--surface); border: 1px solid var(--line); border-radius: 3px; transition: border-color .15s, transform .15s; }
 a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.card-label { font-family: "Marcellus SC", Georgia, serif; letter-spacing: .1em; color: var(--accent); }
-.card-value { font-size: 1.15rem; color: var(--brand); font-weight: 600; overflow-wrap: anywhere; }
-.hint { text-align: center; color: var(--muted); max-width: 40rem; margin: 2rem auto 0; font-size: .98rem; }
+.card-label { font-family: "Marcellus SC", Georgia, serif; letter-spacing: .1em; color: var(--accent-text); }
+.card-value { font-size: 1.3rem; color: var(--brand); font-weight: 600; overflow-wrap: anywhere; }
+.hint { text-align: center; color: var(--muted); max-width: 40rem; margin: 2rem auto 0; font-size: 1.1rem; }
 
 /* ---------- Footer ---------- */
 .site-footer { text-align: center; padding: 3rem 1rem; border-top: 1px solid var(--line); color: var(--muted); }
 .site-footer .plane { width: 60px; height: 24px; }
 .site-footer p { margin: .3rem 0; }
-.site-footer .small { font-size: .85rem; }
+.site-footer .small { font-size: .95rem; }
 
 /* ---------- Phones ---------- */
 @media (max-width: 640px) {
   .mini-mark span { display: none; }
   nav { gap: .9rem; }
-  nav a { font-size: .9rem; }
+  nav a { font-size: 1rem; }
+  body { padding-bottom: 4.75rem; }
+  .call-bar:not([hidden]) { display: flex; }
 }
+
+/* ---------- Call button pinned to the bottom on phones ---------- */
+.call-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  align-items: center; justify-content: center; gap: .5rem;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  background: var(--brand); color: var(--on-brand); text-decoration: none;
+  font-size: 1.25rem; font-weight: 600; box-shadow: 0 -4px 16px rgba(40,22,12,.18); }
+.call-bar svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+
