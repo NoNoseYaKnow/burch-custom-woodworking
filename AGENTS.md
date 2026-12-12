@@ -1,11 +1,11 @@
 # Burch Custom Woodworking website
 
-A static site for Burch Custom Woodworking, a one-man woodworking shop in Fair Grove, Missouri. The shop takes on a limited number of projects, so the tone stays warm and low-pressure, never salesy. Cabinetry is the specialty, but the shop builds almost anything. **Commissions only. No finished pieces for sale and no e-commerce.**
+A static site for Burch Custom Woodworking, a one-man woodworking shop in Fair Grove, Missouri. The shop takes on a limited number of projects, so the tone stays warm and low-pressure, never salesy. Cabinetry is the specialty, but the shop builds almost anything. **Custom orders only. No finished pieces for sale and no e-commerce.**
 
 It's hosted on GitHub Pages straight from `main`: plain HTML, CSS and JS, with no build step. Pushing to `main` puts the change live in a minute or two. Updates are usually small, so make the change, check it and push.
 
 ## Files
-- `index.html`: every section (hero, Work, About, Commissions, Contact).
+- `index.html`: every section (hero, Work, About, How It Works, Contact).
 - `gallery.js`: the project list. **This is where most updates happen.**
 - `site.js`: contact details (`CONTACT`), the email template, gallery and lightbox code.
 - `styles.css`: colors and layout. The colors come from the logo: cream, dark chocolate brown `#4a2a1c` and tan `#a5835a`.

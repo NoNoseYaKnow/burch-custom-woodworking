@@ -140,7 +140,7 @@ img.about-media { object-fit: cover; }
 .about > * { max-width: 540px; }
 .about .about-media { justify-self: end; width: 100%; }
 
-/* ---------- Commission steps ---------- */
+/* ---------- How a project gets started ---------- */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; counter-reset: step; }
 .steps li { counter-increment: step; padding: 1.6rem 1.4rem; background: var(--surface); border-top: 3px solid var(--accent); border-radius: 2px; }
 .steps li::before { content: counter(step); display: block; font-family: "Marcellus", Georgia, serif; font-size: 2.2rem; color: var(--accent-text); line-height: 1; margin-bottom: .6rem; }
@@ -162,8 +162,10 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .site-footer .small { font-size: .95rem; }
 
 /* ---------- Phones ---------- */
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .mini-mark span { display: none; }
+}
+@media (max-width: 640px) {
   nav { gap: .9rem; }
   nav a { font-size: 1rem; }
   body { padding-bottom: 4.75rem; }
