@@ -5,7 +5,7 @@ A static site for Burch Custom Woodworking, a one-man woodworking shop in Fair G
 It's hosted on GitHub Pages straight from `main`: plain HTML, CSS and JS, with no build step. Pushing to `main` puts the change live in a minute or two. Updates are usually small, so make the change, check it and push.
 
 ## Files
-- `index.html`: every section (hero, Work, About, How It Works, Contact).
+- `index.html`: every section (hero, Work, About, Get Started, Contact).
 - `gallery.js`: the project list. **This is where most updates happen.**
 - `site.js`: contact details (`CONTACT`), the email template, gallery and lightbox code.
 - `styles.css`: colors and layout. The colors come from the logo: cream, dark chocolate brown `#4a2a1c` and tan `#a5835a`.
